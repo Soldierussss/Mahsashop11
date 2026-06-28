@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MahsaShop — Elite Machines</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo">MAHSASHOP</span>
+      <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#fighters" class="sidebar-link" onclick="navigateTo('fighters')">
+        <span class="sidebar-icon">✈️</span> Fighters
+      </a>
+      <a href="#cars" class="sidebar-link" onclick="navigateTo('cars')">
+        <span class="sidebar-icon">🚗</span> Cars
+      </a>
+      <a href="#tanks" class="sidebar-link" onclick="navigateTo('tanks')">
+        <span class="sidebar-icon">🪖</span> Tanks
+      </a>
+      <a href="#airplanes" class="sidebar-link" onclick="navigateTo('airplanes')">
+        <span class="sidebar-icon">🛫</span> Airplanes
+      </a>
+      <a href="#robots" class="sidebar-link" onclick="navigateTo('robots')">
+        <span class="sidebar-icon">🤖</span> Robots
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span>© 2026 MahsaShop</span>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="header">
+    <button class="hamburger" id="hamburger" onclick="openSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#home" class="logo" onclick="showHome()">MAHSA<span>SHOP</span></a>
+    <div class="header-search">
+      <input type="text" id="searchInput" placeholder="Search machines..." oninput="handleSearch()" />
+      <button class="search-btn" onclick="handleSearch()">🔍</button>
+    </div>
+    <div class="cart-btn" onclick="toggleCart()">
+      🛒 <span id="cartCount">0</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-eyebrow">WELCOME TO MAHSASHOP</div>
+      <h1 class="hero-title">OWN THE<br/><span>EXTRAORDINARY</span></h1>
+      <p class="hero-sub">Elite fighters, legendary cars, cutting-edge robots — all for just $1.</p>
+      <button class="hero-cta" onclick="scrollToProducts()">SHOP NOW →</button>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main" id="main">
+
+    <!-- SEARCH RESULTS -->
+    <section class="section search-results-section" id="searchResultsSection" style="display:none">
+      <div class="section-header">
+        <h2 class="section-title">Search Results</h2>
+        <button class="back-btn" onclick="clearSearch()">← Back</button>
+      </div>
+      <div class="products-grid" id="searchResultsGrid"></div>
+    </section>
+
+    <!-- FIGHTERS SECTION -->
+    <section class="section" id="fighters-section">
+      <div class="section-header">
+        <div class="section-label">CATEGORY</div>
+        <h2 class="section-title">Fighter Jets</h2>
+      </div>
+      <div class="products-grid" id="fighters-grid"></div>
+    </section>
+
+    <!-- CARS SECTION -->
+    <section class="section" id="cars-section">
+      <div class="section-header">
+        <div class="section-label">CATEGORY</div>
+        <h2 class="section-title">Luxury Cars</h2>
+      </div>
+      <div class="products-grid" id="cars-grid"></div>
+    </section>
+
+    <!-- TANKS SECTION -->
+    <section class="section" id="tanks-section">
+      <div class="section-header">
+        <div class="section-label">CATEGORY</div>
+        <h2 class="section-title">Battle Tanks</h2>
+      </div>
+      <div class="products-grid" id="tanks-grid"></div>
+    </section>
+
+    <!-- AIRPLANES SECTION -->
+    <section class="section" id="airplanes-section">
+      <div class="section-header">
+        <div class="section-label">CATEGORY</div>
+        <h2 class="section-title">Commercial Airplanes</h2>
+      </div>
+      <div class="products-grid" id="airplanes-grid"></div>
+    </section>
+
+    <!-- ROBOTS SECTION -->
+    <section class="section" id="robots-section">
+      <div class="section-header">
+        <div class="section-label">CATEGORY</div>
+        <h2 class="section-title">Robots</h2>
+      </div>
+      <div class="products-grid" id="robots-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- CART PANEL -->
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+      <h3>Your Cart</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total">
+      Total: $<span id="cartTotal">0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+
+  <!-- BUY EMOJI OVERLAY -->
+  <div class="emoji-overlay" id="emojiOverlay">😄</div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">MAHSASHOP</span>
+      <span>© 2026 All rights reserved. All prices are symbolic.</span>
+      <div class="footer-links">
+        <a href="#fighters" onclick="navigateTo('fighters')">Fighters</a>
+        <a href="#cars" onclick="navigateTo('cars')">Cars</a>
+        <a href="#tanks" onclick="navigateTo('tanks')">Tanks</a>
+        <a href="#airplanes" onclick="navigateTo('airplanes')">Airplanes</a>
+        <a href="#robots" onclick="navigateTo('robots')">Robots</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
